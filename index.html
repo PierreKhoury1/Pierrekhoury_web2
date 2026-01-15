@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pierre Khoury | Personal Framework</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/arf.css" />
+    <script src="https://d3js.org/d3.v3.min.js"></script>
+  </head>
+  <body class="dark-mode">
+    <div id="body">
+      <header id="header">
+        <div class="title">Pierre Khoury</div>
+        <div class="subtitle">Personal Framework</div>
+        <div class="meta">Timing systems, AI deployment, hardware integration</div>
+        <hr />
+      </header>
+
+      <section class="framework-map">
+        <div class="tree-head">
+          <div class="tree-title">Framework Map</div>
+          <p class="tree-hint">
+            Click nodes to expand or collapse. Select any node to view details.
+          </p>
+        </div>
+        <div id="tree" aria-label="Personal framework tree"></div>
+      </section>
+
+      <section class="details-panel" id="detailsPanel">
+        <div class="details-head">
+          <p class="details-kicker">Node Details</p>
+          <h3 id="detailsTitle">Select a node</h3>
+          <p class="details-path" id="detailsPath">Root</p>
+        </div>
+        <div class="details-body" id="detailsBody">
+          <p>
+            Leaf nodes contain contact info, work highlights, and blog entries.
+            Notes appear here without opening a new page.
+          </p>
+        </div>
+        <div class="details-meta" id="detailsMeta"></div>
+        <div class="details-controls">
+          <button type="button" onclick="goDark()">Toggle dark mode</button>
+        </div>
+      </section>
+
+      <section class="status-strip">
+        <div class="status-item">
+          <p class="status-label">Role</p>
+          <p class="status-value">Technical Sales Engineer, Intel (2024-2025)</p>
+        </div>
+        <div class="status-item">
+          <p class="status-label">Location</p>
+          <p class="status-value">Brighton, East Sussex, UK</p>
+        </div>
+        <div class="status-item">
+          <p class="status-label">Focus</p>
+          <p class="status-value">Time-Sync, SyncE, IEEE 1588 PTP</p>
+        </div>
+        <div class="status-item">
+          <p class="status-label">Languages</p>
+          <p class="status-value">English, Hebrew, Arabic</p>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="section-head">
+          <h3>System Overview</h3>
+          <p>
+            A technical profile built around precision timing, AI deployment, and
+            hardware-level debugging across server platforms.
+          </p>
+        </div>
+        <div class="card-grid">
+          <article class="info-card">
+            <h4>Timing + Synchronization</h4>
+            <p>
+              Delivered sub-microsecond accuracy using Time-Sync, SyncE, and IEEE
+              1588 PTP/PLL frameworks.
+            </p>
+            <ul>
+              <li>Precision measurement on GNR-D Ethernet servers</li>
+              <li>Reduced sync error from 200ns to 20ns</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h4>AI Deployment</h4>
+            <p>Optimized AI inference on Intel CPUs and NPUs with OpenVINO.</p>
+            <ul>
+              <li>Computer vision and NLP pipelines</li>
+              <li>Quantization for performance gains</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h4>Firmware + Hardware</h4>
+            <p>Hands-on debugging across NIC firmware, BIOS, and FPGA stacks.</p>
+            <ul>
+              <li>ICE driver configuration and tuning</li>
+              <li>Oscilloscope and protocol analyzer workflows</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h4>Customer Enablement</h4>
+            <p>Delivered workshops, demos, and partner enablement sessions.</p>
+            <ul>
+              <li>IXN mentorship with UCL teams</li>
+              <li>Technical presentations on edge computing</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="section-head">
+          <h3>Capabilities Matrix</h3>
+          <p>Core tools and systems used across software, AI, networking, and hardware.</p>
+        </div>
+        <div class="matrix">
+          <div class="matrix-card">
+            <h4>Software</h4>
+            <ul>
+              <li>Python, C, C++</li>
+              <li>Linux, Git, SQL</li>
+              <li>Backend scripting and tooling</li>
+            </ul>
+          </div>
+          <div class="matrix-card">
+            <h4>AI + ML</h4>
+            <ul>
+              <li>Machine learning, neural networks</li>
+              <li>NLP and computer vision</li>
+              <li>OpenVINO optimization</li>
+            </ul>
+          </div>
+          <div class="matrix-card">
+            <h4>Timing Systems</h4>
+            <ul>
+              <li>IEEE 1588 PTP / PLL</li>
+              <li>SyncE and Time-Sync</li>
+              <li>Linux PTP stack</li>
+            </ul>
+          </div>
+          <div class="matrix-card">
+            <h4>Hardware</h4>
+            <ul>
+              <li>Embedded systems and microcontrollers</li>
+              <li>Firmware flashing and validation</li>
+              <li>PCB assembly and soldering</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="section-head">
+          <h3>Experience Timeline</h3>
+          <p>Key milestones across industry, research, and academic work.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2024-2025</span>
+              <h4>Technical Sales Engineer, Intel</h4>
+            </div>
+            <p>
+              Delivered time-sync solutions, debugged NIC firmware, and supported
+              AI deployments on Intel platforms.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Time-Sync</span>
+              <span class="tag">ICE Drivers</span>
+              <span class="tag">OpenVINO</span>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2025</span>
+              <h4>ITSF Presentation</h4>
+            </div>
+            <p>
+              Presented "One Time Source to Rule Them All" at the International
+              Timing and Sync Forum in Prague.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Timing</span>
+              <span class="tag">PTP</span>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-date">2022-Present</span>
+              <h4>BSc Computer Science and AI, University of Sussex</h4>
+            </div>
+            <p>
+              Coursework spanning NLP, computer vision, neural networks, security,
+              and software engineering.
+            </p>
+            <div class="tag-row">
+              <span class="tag">NLP</span>
+              <span class="tag">CV</span>
+              <span class="tag">Security</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="works">
+        <div class="section-head">
+          <h3>Selected Work</h3>
+          <p>Projects and presentations with direct technical impact.</p>
+        </div>
+        <div class="card-grid">
+          <article class="info-card">
+            <h4>One Time Source to Rule Them All</h4>
+            <p>Presentation at ITSF 2025 focused on precision time sources.</p>
+            <div class="tag-row">
+              <span class="tag">Timing</span>
+              <span class="tag">PTP</span>
+            </div>
+          </article>
+          <article class="info-card">
+            <h4>Matter WakeUp System AI</h4>
+            <p>Built Python backends and GUIs for AI inference in NHS workflows.</p>
+            <div class="tag-row">
+              <span class="tag">OpenVINO</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+          </article>
+          <article class="info-card">
+            <h4>IXN Mentorship</h4>
+            <p>Mentored UCL teams deploying AI models on Intel CPUs and NPUs.</p>
+            <div class="tag-row">
+              <span class="tag">Mentorship</span>
+              <span class="tag">Edge AI</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="section-head">
+          <h3>Contact + Links</h3>
+          <p>Direct channels and profiles.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="contact-label">Email</p>
+            <p class="contact-value">pk345@sussex.ac.uk</p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">LinkedIn</p>
+            <p class="contact-value">Add profile URL</p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">GitHub</p>
+            <p class="contact-value">Add profile URL</p>
+          </div>
+          <div class="contact-card">
+            <p class="contact-label">CV</p>
+            <p class="contact-value">pierrekhoury_cv.pdf</p>
+          </div>
+      </div>
+    </section>
+
+      <section class="section" id="blog">
+        <div class="section-head">
+          <h3>Blog</h3>
+          <p>Long-form notes on timing systems, AI deployment, and hardware debug.</p>
+        </div>
+        <div class="blog-list">
+          <article class="blog-item">
+            <h4>Precision Time Measurement: Notes and Methods</h4>
+            <p>Draft in progress.</p>
+          </article>
+          <article class="blog-item">
+            <h4>OpenVINO Optimization Checklist</h4>
+            <p>Draft in progress.</p>
+          </article>
+          <article class="blog-item">
+            <h4>Firmware Debugging Field Notes</h4>
+            <p>Draft in progress.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="js/arf-data.js"></script>
+    <script src="js/arf.js"></script>
+  </body>
+</html>
