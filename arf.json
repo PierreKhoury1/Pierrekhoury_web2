@@ -46,12 +46,12 @@
         {
           "name": "Location",
           "type": "note",
-          "description": "Brighton, East Sussex, United Kingdom.",
+          "description": "University of Sussex (Brighton, UK). Intel role: Swindon, UK.",
           "children": [
             {
               "name": "Location card",
               "type": "detail",
-              "description": "Brighton, East Sussex, United Kingdom."
+              "description": "University of Sussex (Brighton, UK). Intel role: Swindon, UK."
             }
           ]
         }
@@ -132,15 +132,7 @@
           "name": "Email",
           "type": "url",
           "url": "mailto:pk345@sussex.ac.uk",
-          "description": "pk345@sussex.ac.uk",
-          "children": [
-            {
-              "name": "Send Email",
-              "type": "action",
-              "url": "mailto:pk345@sussex.ac.uk",
-              "description": "Open your email client."
-            }
-          ]
+          "description": "pk345@sussex.ac.uk"
         },
         {
           "name": "LinkedIn",

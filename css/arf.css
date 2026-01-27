@@ -10,6 +10,7 @@
   --shadow: rgba(12, 16, 14, 0.35);
   --hover-border: rgba(47, 111, 109, 0.6);
   --hover-shadow: 0 22px 44px -28px rgba(12, 16, 14, 0.45);
+  --hover-bg: rgba(188, 173, 154, 0.98);
 }
 
 * {
@@ -20,6 +21,8 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
   background-color: var(--bg);
   background-image:
     radial-gradient(900px circle at 10% 12%, rgba(47, 111, 109, 0.26), transparent 58%),
@@ -31,6 +34,13 @@ body {
   background-attachment: fixed;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+}
+
 body.dark-mode {
   --bg: #1b2322;
   --ink: #f0efe8;
@@ -40,6 +50,7 @@ body.dark-mode {
   --panel: rgba(20, 26, 25, 0.96);
   --line: rgba(240, 239, 232, 0.18);
   --shadow: rgba(0, 0, 0, 0.35);
+  --hover-bg: rgba(12, 16, 15, 0.98);
   background-image:
     repeating-linear-gradient(0deg, rgba(127, 208, 198, 0.16) 0 1px, transparent 1px 32px),
     repeating-linear-gradient(90deg, rgba(127, 208, 198, 0.16) 0 1px, transparent 1px 32px),
@@ -61,21 +72,26 @@ a:hover {
   padding: 28px 24px 64px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 #header {
   text-align: center;
 }
 
 #header .title {
   font-family: "Space Grotesk", sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
 }
 
 #header .subtitle {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   letter-spacing: 0.45em;
   text-transform: uppercase;
   margin-top: 8px;
@@ -86,7 +102,8 @@ a:hover {
   margin-top: 12px;
   color: var(--muted);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -157,7 +174,7 @@ a:hover {
 
 .profile-content h2 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.45rem;
 }
 
 .profile-content p {
@@ -168,7 +185,7 @@ a:hover {
 
 .hero-card h2 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.55rem;
 }
 
 .profile-kicker {
@@ -176,7 +193,7 @@ a:hover {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.24em;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
@@ -197,7 +214,7 @@ a:hover {
   background: var(--accent-soft);
   color: var(--accent);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
@@ -240,6 +257,7 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .tree-hint {
@@ -277,19 +295,19 @@ a:hover {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
 .details-head h3 {
   margin: 8px 0 6px;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
 }
 
 .details-path {
   margin: 0;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--muted);
   word-break: break-word;
 }
@@ -311,16 +329,17 @@ a:hover {
   padding: 8px 10px;
   border-radius: 10px;
   background: rgba(47, 111, 109, 0.12);
+  --hover-bg: rgba(47, 111, 109, 0.2);
   border: 1px solid var(--line);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ink);
 }
 
 .details-row span {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   color: var(--muted);
 }
 
@@ -347,7 +366,7 @@ a:hover {
   color: var(--ink);
   border-radius: 999px;
   padding: 8px 12px;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -379,13 +398,13 @@ a:hover {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
 .status-value {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .section {
@@ -404,13 +423,14 @@ a:hover {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .section-head p {
   margin: 0;
   color: var(--muted);
   line-height: 1.6;
+  font-size: 1rem;
 }
 
 .card-grid {
@@ -430,7 +450,7 @@ a:hover {
 
 .info-card h4 {
   margin: 0 0 10px;
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .info-card p {
@@ -444,7 +464,7 @@ a:hover {
   padding-left: 18px;
   color: var(--muted);
   line-height: 1.6;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .matrix {
@@ -463,7 +483,7 @@ a:hover {
 
 .matrix-card h4 {
   margin: 0 0 10px;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .matrix-card ul {
@@ -471,7 +491,7 @@ a:hover {
   padding-left: 18px;
   color: var(--muted);
   line-height: 1.6;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .timeline {
@@ -506,14 +526,14 @@ a:hover {
 
 .timeline-header h4 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .timeline-date {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -535,7 +555,7 @@ a:hover {
   border-radius: 999px;
   border: 1px solid var(--line);
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -560,13 +580,13 @@ a:hover {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
 .contact-value {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
 }
 
 .contact-value a {
@@ -638,11 +658,11 @@ body.dark-mode .preview-card.github .preview-media img {
 }
 
 .preview-title {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .preview-url {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -667,12 +687,46 @@ body.dark-mode .preview-card.github .preview-media img {
 
 .blog-item h4 {
   margin: 0 0 6px;
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
 .blog-item p {
   margin: 0;
   color: var(--muted);
+}
+
+.page-footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  border-color: var(--hover-border);
+  box-shadow: var(--hover-shadow);
+  background-color: var(--hover-bg);
+  text-decoration: none;
+  transform: translateY(-2px);
 }
 
 .hero-card,
@@ -686,6 +740,62 @@ body.dark-mode .preview-card.github .preview-media img {
 .blog-item,
 .details-row {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-card,
+.details-panel,
+.status-item,
+.info-card,
+.matrix-card,
+.contact-card,
+.preview-card,
+.blog-item,
+.table-wrap {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.24), transparent 60%);
+}
+
+body.dark-mode .hero-card,
+body.dark-mode .details-panel,
+body.dark-mode .status-item,
+body.dark-mode .info-card,
+body.dark-mode .matrix-card,
+body.dark-mode .contact-card,
+body.dark-mode .preview-card,
+body.dark-mode .blog-item,
+body.dark-mode .table-wrap {
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 65%);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: revealUp 0.6s ease;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .hero-card:hover,
@@ -710,6 +820,7 @@ body.dark-mode .preview-card.github .preview-media img {
 .details-row:focus-within {
   border-color: var(--hover-border);
   box-shadow: var(--hover-shadow);
+  background-color: var(--hover-bg);
   transform: translateY(-2px);
 }
 
@@ -728,7 +839,7 @@ body.dark-mode .preview-card.github .preview-media img {
   align-items: center;
   gap: 8px;
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
 }
@@ -747,7 +858,7 @@ body.dark-mode .preview-card.github .preview-media img {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
 }
 
 .article-kicker {
@@ -755,19 +866,19 @@ body.dark-mode .preview-card.github .preview-media img {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.3em;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
 .article-header h1 {
   margin: 0;
-  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-size: clamp(2.2rem, 3.2vw, 3.1rem);
 }
 
 .article-subtitle {
   margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   line-height: 1.7;
 }
 
@@ -778,7 +889,7 @@ body.dark-mode .preview-card.github .preview-media img {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
@@ -803,7 +914,7 @@ body.dark-mode .preview-card.github .preview-media img {
   font-family: "IBM Plex Mono", monospace;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
 }
 
 .article-card p {
@@ -913,7 +1024,7 @@ body.dark-mode .preview-card.github .preview-media img {
 
 .node text {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 13px;
+  font-size: 14px;
   fill: var(--ink);
 }
 

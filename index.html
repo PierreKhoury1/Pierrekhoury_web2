@@ -29,18 +29,18 @@
               data-fallback-secondary="https://image.thum.io/get/width/800/https://www.linkedin.com/in/pierre-khoury-24b333268/"
               alt="Pierre Khoury"
               referrerpolicy="no-referrer"
-              onerror="if (!this.dataset.retry) { this.dataset.retry = '1'; this.src = this.dataset.fallback; } else if (!this.dataset.retrySecondary) { this.dataset.retrySecondary = '1'; this.src = this.dataset.fallbackSecondary; this.classList.add('profile-screenshot'); } else { this.style.display = 'none'; this.parentElement.classList.add('photo-fallback'); }"
             />
             <span>PK</span>
           </div>
           <div class="profile-content">
-            <p class="profile-kicker">Technical Sales Engineer</p>
-            <h2>Intel, 2024-2025</h2>
+            <p class="profile-kicker">Background</p>
+            <h2>Pierre Khoury</h2>
             <p>
-              13-month role starting July 1, focused on Time-Sync, SyncE, and IEEE 1588 PTP.
+              Engineering graduate focused on timing systems, AI deployment, and hardware debug. I
+              completed my Intel role in 2025 - see my CV for full experience and project details.
             </p>
             <div class="hero-links">
-              <a class="pill-link" href="https://www.intel.com/" target="_blank" rel="noopener">Intel</a>
+              <a class="pill-link" href="mailto:pk345@sussex.ac.uk">pk345@sussex.ac.uk</a>
               <a class="pill-link alt" href="https://www.linkedin.com/in/pierre-khoury-24b333268/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
           </div>
@@ -71,8 +71,8 @@
         </div>
         <div class="details-meta" id="detailsMeta"></div>
         <div class="details-controls">
-          <button type="button" onclick="expandAll()">Expand all</button>
-          <button type="button" onclick="collapseAll()">Collapse all</button>
+          <button type="button" data-action="expand">Expand all</button>
+          <button type="button" data-action="collapse">Collapse all</button>
         </div>
         </section>
       
@@ -112,7 +112,7 @@
         </div>
         <div class="status-item">
           <p class="status-label">Location</p>
-          <p class="status-value">Brighton, East Sussex, UK</p>
+          <p class="status-value">University of Sussex (Brighton, UK) - Intel role: Swindon, UK</p>
         </div>
         <div class="status-item">
           <p class="status-label">Focus</p>
@@ -214,25 +214,9 @@
         <section class="section" id="timeline">
         <div class="section-head">
           <h3>Experience Timeline</h3>
-          <p>Key milestones across industry and timing research.</p>
+          <p>Key milestones across industry roles and timing work.</p>
         </div>
         <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-header">
-              <span class="timeline-date">2025</span>
-              <h4>
-                <a href="https://itsf.2026.executiveindustryevents.com/#home" target="_blank" rel="noopener">ITSF Presentation</a>
-              </h4>
-            </div>
-            <p>
-              Presented "One Time Source to Rule Them All" at the International
-              Timing and Sync Forum in Prague.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Timing</span>
-              <span class="tag">PTP</span>
-            </div>
-          </article>
           <article class="timeline-item">
             <div class="timeline-header">
               <span class="timeline-date">2024-2025</span>
@@ -256,44 +240,9 @@
         <section class="section" id="works">
         <div class="section-head">
           <h3>Selected Work</h3>
-          <p>Projects and presentations with direct technical impact.</p>
+          <p>Projects and mentorship highlights with direct technical impact.</p>
         </div>
         <div class="card-grid">
-          <article class="info-card">
-            <h4>
-              <a
-                href="https://itsf2025.executiveindustryevents.com/Event/Programme/programme.php"
-                target="_blank"
-                rel="noopener"
-              >One Time Source to Rule Them All</a>
-            </h4>
-            <p>
-              ITSF 2025 presentation in Prague. Authors: Zoltan Fodor (Intel UK Ltd),
-              David Zage, Chris Hall, Hector Blanco Alcaine, Pierre Khoury.
-            </p>
-            <p class="talk-meta">
-              Programme listing: Day Three / Source and Building Blocks of Timing Architecture.
-            </p>
-            <div class="hero-links">
-              <a class="pill-link" href="https://itsf.2026.executiveindustryevents.com/#home" target="_blank" rel="noopener">ITSF</a>
-              <a
-                class="pill-link alt"
-                href="https://itsf2025.executiveindustryevents.com/Event/Programme/programme.php"
-                target="_blank"
-                rel="noopener"
-              >Programme</a>
-              <a
-                class="pill-link"
-                href="https://eie42.co.uk/download.php?Source=/FileStore/ITSF2025/64433f90-7586-7630-50d7-0317ecf6a126.pdf&Destination=ITSF2025_One_Time_Source_to_Rule_Them_All.pdf"
-                target="_blank"
-                rel="noopener"
-              >Paper PDF</a>
-            </div>
-            <div class="tag-row">
-              <span class="tag">Timing</span>
-              <span class="tag">PTP</span>
-            </div>
-          </article>
           <article class="info-card">
             <h4>Matter WakeUp System AI</h4>
             <p>Built Python backends and GUIs for AI inference in NHS workflows.</p>
@@ -410,6 +359,10 @@
           </article>
         </div>
         </section>
+
+        <footer class="page-footer">
+          <a class="back-to-top" href="#header">Back to top</a>
+        </footer>
     </div>
 
     <script src="js/arf-data.js"></script>

@@ -391,3 +391,98 @@ window.addEventListener("resize", function () {
     update(root);
   }, 150);
 });
+
+function setupDetailsControls() {
+  var controls = document.querySelector(".details-controls");
+  if (!controls) {
+    return;
+  }
+  controls.addEventListener("click", function (event) {
+    var button = event.target.closest("button[data-action]");
+    if (!button) {
+      return;
+    }
+    var action = button.getAttribute("data-action");
+    if (action === "expand") {
+      expandAll();
+      return;
+    }
+    if (action === "collapse") {
+      collapseAll();
+    }
+  });
+}
+
+function setupProfilePhotoFallback() {
+  var photo = document.querySelector(".profile-photo img");
+  if (!photo) {
+    return;
+  }
+  photo.addEventListener("error", function () {
+    if (!photo.dataset.retry) {
+      photo.dataset.retry = "1";
+      photo.src = photo.dataset.fallback;
+      return;
+    }
+    if (!photo.dataset.retrySecondary) {
+      photo.dataset.retrySecondary = "1";
+      photo.src = photo.dataset.fallbackSecondary;
+      photo.classList.add("profile-screenshot");
+      return;
+    }
+    photo.style.display = "none";
+    if (photo.parentElement) {
+      photo.parentElement.classList.add("photo-fallback");
+    }
+  });
+}
+
+function setupScrollReveal() {
+  var targets = document.querySelectorAll(
+    ".hero-card, .details-panel, .status-item, .info-card, .matrix-card, .timeline-item, .contact-card, .preview-card, .blog-item"
+  );
+  if (!targets.length) {
+    return;
+  }
+
+  Array.prototype.forEach.call(targets, function (el) {
+    el.classList.add("reveal-on-scroll");
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(targets, function (el) {
+      el.classList.add("is-visible");
+    });
+    return;
+  }
+
+  var observer = new IntersectionObserver(
+    function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2, rootMargin: "0px 0px -10% 0px" }
+  );
+
+  Array.prototype.forEach.call(targets, function (el) {
+    observer.observe(el);
+  });
+}
+
+function forceScrollTop() {
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.addEventListener("load", function () {
+    window.scrollTo(0, 0);
+  });
+}
+
+setupScrollReveal();
+forceScrollTop();
+setupDetailsControls();
+setupProfilePhotoFallback();
