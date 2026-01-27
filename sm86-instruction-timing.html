@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instruction-Level Timing on NVIDIA SM86 GPUs | Pierre Khoury</title>
+    <meta
+      name="description"
+      content="White paper on instruction-level timing for SM86 GPUs using globaltimer microbenchmarks."
+    />
+    <link rel="stylesheet" href="css/paper.css" />
+  </head>
+  <body>
+    <main class="paper">
+      <header>
+        <h1>Instruction-Level Timing on NVIDIA SM86 GPUs</h1>
+        <div class="meta">
+          <span>Pierre Khoury</span>
+          <span>White paper draft</span>
+        </div>
+        <p class="keywords">
+          Keywords: globaltimer, SASS, microbenchmarking, SM86, scheduler stall
+        </p>
+      </header>
+
+      <section>
+        <h2>Abstract</h2>
+        <p>
+          This white paper describes a SASS-level microbenchmarking pipeline that
+          measures instruction timing on SM86 GPUs using %globaltimer reads
+          around a repeated instruction sequence. Per-opcode templates sweep the
+          scheduler stall field from S00 to S15, are assembled with CuAssembler,
+          and executed via the CUDA Driver API in a single-warp configuration.
+          The dataset (6,016 per-thread measurements across 13 opcodes) shows
+          deterministic timing per stall value, clear separation by opcode class,
+          and near-linear growth in measured duration as the stall field
+          increases. The S00 stall value is a consistent outlier, while low-stall
+          load variants fail and are excluded.
+        </p>
+      </section>
+
+      <section>
+        <h2>1 Introduction</h2>
+        <p>
+          Instruction-level timing is a foundation for understanding GPU
+          scheduling, pipeline contention, and the performance impact of
+          instruction ordering. On modern GPUs, latency depends on dependency
+          structure, scheduler choices, and explicit scheduling controls. This
+          study measures a strict dependency chain in a single warp and varies
+          the scheduler stall annotation to expose how explicit stalls modulate
+          timing.
+        </p>
+      </section>
+
+      <section>
+        <h2>2 Background and Motivation</h2>
+        <h3>2.1 Latency, throughput, and dependency chains</h3>
+        <p>
+          A dependent chain (RAW dependency on the same register) approximates
+          latency plus scheduler effects, while an independent stream
+          approximates throughput. This work focuses on dependent chains to
+          expose latency-dominant behavior under explicit scheduling control.
+        </p>
+        <h3>2.2 Scheduler stall field</h3>
+        <p>
+          SASS schedule annotations include a stall field Sxx that requests
+          spacing between dependent instructions. S00 requests no explicit stall,
+          while larger values request more delay. The observed effect depends on
+          opcode class and dependency type.
+        </p>
+        <h3>2.3 Measurement pitfalls</h3>
+        <p>
+          Timing microbenchmarks are sensitive to instrumentation overhead,
+          timer resolution, instruction fetch effects, register reuse artifacts,
+          and memory hazards. A single warp and a long repeated sequence reduce
+          noise but do not remove all sources of bias.
+        </p>
+      </section>
+
+      <section>
+        <h2>3 Methodology</h2>
+        <h3>3.1 Template kernel and instrumentation</h3>
+        <p>
+          The base SASS template reads %globaltimer before and after a repeated
+          instruction region. The timed region contains 999 copies of the target
+          instruction, which amortizes timer overhead without triggering counter
+          wrap or long-run drift.
+        </p>
+        <h3>3.2 Dependency chain design</h3>
+        <p>
+          Most templates use R6 as both source and destination to enforce a RAW
+          dependency chain. Some conversions read from a uniform register and
+          are noted as partial dependencies in interpretation.
+        </p>
+        <h3>3.3 Opcode substitution and stall sweep</h3>
+        <p>
+          Per-opcode templates replace the repeated instruction pattern with
+          opcode-specific forms and sweep the schedule annotation from S00 to
+          S15. Each opcode yields 16 variants, one per stall value.
+        </p>
+        <h3>3.4 Assembly, execution, and data collection</h3>
+        <p>
+          Variants are assembled with CuAssembler and executed via the CUDA
+          Driver API. Each run launches grid 1, block 32, producing 32 thread
+          samples. For each thread, dt = t1 - t0 is recorded.
+        </p>
+        <h3>3.5 Data processing and validation</h3>
+        <p>
+          The CSV is aggregated by opcode and stall value. We compute min, avg,
+          and max; identify the smallest nonzero stall as baseline; derive per-
+          instruction cost (dt/999); and fit a linear model dt(S) = aS + b for
+          S greater than 0. Validation checks confirm 32 samples per valid
+          opcode-stall pair and deterministic timing (min = avg = max).
+        </p>
+      </section>
+
+      <section>
+        <h2>4 Experimental Setup</h2>
+        <p>
+          Measurements target an Ampere-class SM86 GPU. The launch configuration
+          is grid 1, block 32 to ensure a single warp. The opcode set spans ALU,
+          conversion, load, and store classes: FADD, FFMA, FMUL, IADD3, IMAD,
+          LOP3, MOV, F2I, I2F, LD, LDG, ST, and STG. The final dataset includes
+          6,016 per-thread measurements. %globaltimer values are treated as ticks
+          without conversion to absolute time.
+        </p>
+      </section>
+
+      <section>
+        <h2>5 Results</h2>
+        <h3>5.1 Summary</h3>
+        <p>
+          For each opcode and stall setting, all 32 threads produced identical
+          dt values, indicating deterministic execution. Timing increases
+          approximately linearly with stall for S greater than 0, with
+          opcode-dependent slopes. S00 is a strong outlier across all opcode
+          classes, producing 5.7x to 16.6x larger timings than the smallest
+          nonzero stall. LD and LDG fail at S01 to S10 with illegal memory access
+          and are excluded.
+        </p>
+
+        <h3>5.2 Baseline timing (lowest nonzero stall)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Opcode</th>
+              <th>Smin</th>
+              <th>dt(Smin)</th>
+              <th>dt per inst</th>
+              <th>Avg delta per S</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>F2I</td>
+              <td>S01</td>
+              <td>4736</td>
+              <td>4.741</td>
+              <td>299.43</td>
+            </tr>
+            <tr>
+              <td>FADD</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>560.00</td>
+            </tr>
+            <tr>
+              <td>FFMA</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>FMUL</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>I2F</td>
+              <td>S01</td>
+              <td>4736</td>
+              <td>4.741</td>
+              <td>299.43</td>
+            </tr>
+            <tr>
+              <td>IADD3</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>IMAD</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>LD</td>
+              <td>S11</td>
+              <td>6528</td>
+              <td>6.535</td>
+              <td>624.00</td>
+            </tr>
+            <tr>
+              <td>LDG</td>
+              <td>S11</td>
+              <td>6624</td>
+              <td>6.631</td>
+              <td>584.00</td>
+            </tr>
+            <tr>
+              <td>LOP3</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>MOV</td>
+              <td>S01</td>
+              <td>1184</td>
+              <td>1.185</td>
+              <td>553.14</td>
+            </tr>
+            <tr>
+              <td>ST</td>
+              <td>S01</td>
+              <td>3584</td>
+              <td>3.588</td>
+              <td>381.71</td>
+            </tr>
+            <tr>
+              <td>STG</td>
+              <td>S01</td>
+              <td>3552</td>
+              <td>3.556</td>
+              <td>381.71</td>
+            </tr>
+          </tbody>
+          <caption>
+            Table 1. Baseline timing uses the smallest nonzero stall (S01 for
+            most opcodes; S11 for LD and LDG).
+          </caption>
+        </table>
+
+        <h3>5.3 Linear fit for S greater than 0</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Opcode</th>
+              <th>Slope a</th>
+              <th>Intercept b</th>
+              <th>S00 / Smin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>F2I</td>
+              <td>296.91</td>
+              <td>3493.49</td>
+              <td>5.91</td>
+            </tr>
+            <tr>
+              <td>FADD</td>
+              <td>582.51</td>
+              <td>152.69</td>
+              <td>16.57</td>
+            </tr>
+            <tr>
+              <td>FFMA</td>
+              <td>580.11</td>
+              <td>167.62</td>
+              <td>16.59</td>
+            </tr>
+            <tr>
+              <td>FMUL</td>
+              <td>582.40</td>
+              <td>153.60</td>
+              <td>16.59</td>
+            </tr>
+            <tr>
+              <td>I2F</td>
+              <td>300.23</td>
+              <td>3473.37</td>
+              <td>5.78</td>
+            </tr>
+            <tr>
+              <td>IADD3</td>
+              <td>581.14</td>
+              <td>152.99</td>
+              <td>16.57</td>
+            </tr>
+            <tr>
+              <td>IMAD</td>
+              <td>581.26</td>
+              <td>162.74</td>
+              <td>16.62</td>
+            </tr>
+            <tr>
+              <td>LD</td>
+              <td>617.60</td>
+              <td>-278.40</td>
+              <td>5.74</td>
+            </tr>
+            <tr>
+              <td>LDG</td>
+              <td>588.80</td>
+              <td>121.60</td>
+              <td>5.66</td>
+            </tr>
+            <tr>
+              <td>LOP3</td>
+              <td>581.49</td>
+              <td>156.65</td>
+              <td>16.59</td>
+            </tr>
+            <tr>
+              <td>MOV</td>
+              <td>579.66</td>
+              <td>175.54</td>
+              <td>16.59</td>
+            </tr>
+            <tr>
+              <td>ST</td>
+              <td>415.43</td>
+              <td>2039.77</td>
+              <td>10.62</td>
+            </tr>
+            <tr>
+              <td>STG</td>
+              <td>414.06</td>
+              <td>2046.48</td>
+              <td>10.72</td>
+            </tr>
+          </tbody>
+          <caption>
+            Table 2. Linear model dt(S) = aS + b for S greater than 0.
+          </caption>
+        </table>
+      </section>
+
+      <section>
+        <h2>6 Interpretation and Discussion</h2>
+        <p>
+          The dependent instruction chain makes dt per instruction an estimate
+          of effective dependent latency plus scheduling overhead. The near-
+          linear response to S suggests a stable additive delay, but the
+          different slopes by opcode class indicate that the stall field
+          interacts with class-specific pipelines and hazard resolution.
+        </p>
+        <p>
+          The extreme S00 timings likely reflect scoreboard-driven delays when
+          no explicit stall is requested. This regime appears qualitatively
+          different from S01 and above.
+        </p>
+      </section>
+
+      <section>
+        <h2>7 Limitations</h2>
+        <ul>
+          <li>Timer resolution: %globaltimer ticks are not mapped to cycles.</li>
+          <li>Single-warp execution does not capture latency hiding.</li>
+          <li>Operand patterns bias results toward dependent latency.</li>
+          <li>Repeated loads likely hit cache rather than DRAM.</li>
+          <li>GPU SKU, driver, and clock settings were not logged.</li>
+          <li>LD and LDG low-stall variants fail and are missing from the data.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8 Future Work</h2>
+        <ul>
+          <li>Add %clock64 to calibrate globaltimer ticks.</li>
+          <li>Expand opcode coverage and include independent operand patterns.</li>
+          <li>Vary addressing patterns to separate cache and DRAM timing.</li>
+          <li>Run multi-warp and multi-SM sweeps to observe interference.</li>
+          <li>Record and fix GPU clocks for reproducibility.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9 Conclusion</h2>
+        <p>
+          This microbenchmarking pipeline provides a reproducible, SASS-level
+          view of instruction timing on SM86 GPUs. The results show deterministic
+          per-stall timing, strong opcode class separation, and a near-linear
+          relationship between stall value and measured duration for S greater
+          than 0. The S00 outlier behavior highlights a distinct scheduling
+          regime that should be modeled explicitly.
+        </p>
+      </section>
+
+      <section>
+        <h2>Appendix A: Pipeline Overview (pseudocode)</h2>
+        <pre>
+input: base.cuasm with 999 repeated ops and S04 schedule tags
+opcodes = {FADD, FFMA, FMUL, ...}
+for opcode in opcodes:
+  replace repeated instruction with opcode template
+  write timing_scripts/debug_globaltimer_OPCODE.cuasm
+  for stall in 0..15:
+    replace S04 with Sxx on repeated lines
+    write timing_variants/OPCODE/debug_globaltimer_OPCODE_Sxx.cuasm
+    assemble .cuasm -> .cubin
+    run cubin with grid=1, block=32
+    record dt = t1 - t0 to results/results.csv
+        </pre>
+      </section>
+
+      <section>
+        <h2>Appendix B: Measurement Files</h2>
+        <ul>
+          <li>Raw results: results/results.csv</li>
+          <li>Aggregated summary: all instruction results.txt</li>
+          <li>Base template: debug_globaltimer.cuasm</li>
+        </ul>
+      </section>
+
+      <section>
+        <p>
+          <a href="index.html">Back to personal framework</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

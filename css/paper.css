@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+  color: #111111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  background-color: #d9c8b0;
+  background-image:
+    radial-gradient(900px circle at 10% 12%, rgba(47, 111, 109, 0.26), transparent 58%),
+    radial-gradient(800px circle at 92% 18%, rgba(193, 106, 75, 0.24), transparent 54%),
+    radial-gradient(1100px circle at 50% -30%, rgba(0, 0, 0, 0.2), transparent 68%),
+    repeating-linear-gradient(0deg, rgba(47, 111, 109, 0.06) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(47, 111, 109, 0.06) 0 1px, transparent 1px 44px),
+    linear-gradient(160deg, rgba(222, 208, 190, 0.98), rgba(208, 192, 173, 0.98));
+  background-attachment: fixed;
+}
+
+body.dark-mode {
+  background-color: #1b2322;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(127, 208, 198, 0.16) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(127, 208, 198, 0.16) 0 1px, transparent 1px 32px),
+    linear-gradient(140deg, rgba(24, 31, 30, 0.98), rgba(28, 38, 37, 0.98));
+}
+
+.paper {
+  max-width: 860px;
+  margin: 48px auto 72px;
+  padding: 34px 42px;
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+}
+
+h1,
+h2,
+h3 {
+  color: #111111;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 2.1rem;
+}
+
+h2 {
+  margin: 28px 0 8px;
+  font-size: 1.2rem;
+}
+
+h3 {
+  margin: 22px 0 6px;
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.meta {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.meta span {
+  display: block;
+}
+
+.keywords {
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+a {
+  color: #0000ee;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 24px;
+  font-size: 0.95rem;
+}
+
+caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+th,
+td {
+  border: 1px solid #444444;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f4f4f4;
+}
+
+ul,
+ol {
+  margin: 0 0 12px 22px;
+}
+
+code,
+pre {
+  font-family: "Courier New", Courier, monospace;
+}
+
+pre {
+  background: #f7f7f7;
+  border: 1px solid #dddddd;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .paper {
+    margin: 32px auto 56px;
+    padding: 26px 22px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
